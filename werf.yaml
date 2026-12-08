@@ -30,6 +30,9 @@ secrets:
 git:
   - add: /.werf/artifacts
     to: /artifacts
+    stageDependencies:
+      setup:
+        - "feed-group-channel*.xml-template"
   - url: https://github.com/werf/werf.git
     add: /
     to: /werf
