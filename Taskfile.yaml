@@ -171,6 +171,15 @@ tasks:
       - |
         node scripts/docs/check_changelog_url.js
 
+  site:check-changelog-tabs:
+    desc: "Check in a browser that the Changelog page tabs and the page URL stay in sync."
+    vars:
+      playwrightVersion: "1.65.2"
+    cmds:
+      - |
+        docker run --rm -v "$(pwd):/work:ro" -w /tmp mcr.microsoft.com/playwright:v{{.playwrightVersion}}-noble \
+          sh -c 'npm install --no-save --no-audit --no-fund --silent playwright@{{.playwrightVersion}} && NODE_PATH=/tmp/node_modules node /work/scripts/docs/check_changelog_tabs.js'
+
   site:run-spell-check:
     desc: "Run spell check for all pages."
     deps:
