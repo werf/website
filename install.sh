@@ -806,7 +806,7 @@ install_buildah(){
       install_package "buildah uidmap"
       ;;
     *CentOS*|*Red\ Hat*|*Fedora*)
-      install_package "buildah shadow-utils"
+      install_package "buildah shadow-utils" || abort "Failed to install Buildah."
       ;;
     *SUSE*|*openSUSE*)
       install_package "buildah shadow"
