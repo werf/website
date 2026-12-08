@@ -838,14 +838,15 @@ install_buildah(){
 
 
 get_free_range() {
+  local subuid_file="$1"
+  local subgid_file="$2"
   local start=100000
   local end=6000000
   local range_size=65536
 
   local used_ranges
-  if [[ -s /etc/subuid || -s /etc/subgid ]]; then
-    # Skip blank and malformed lines: an empty start would be treated as 0.
-    used_ranges=$(awk -F: '$2 ~ /^[0-9]+$/ && $3 ~ /^[0-9]+$/ {print $2 ":" $3}' /etc/subuid /etc/subgid 2>/dev/null | sort -n)
+  if [[ -s $subuid_file || -s $subgid_file ]]; then
+    used_ranges=$(get_used_subid_ranges "$subuid_file" "$subgid_file" | sort -n)
   else
     echo "$start:$range_size"
     return 0
@@ -873,11 +874,25 @@ get_free_range() {
   return 0
 }
 
+# Prints the ranges from the given subuid/subgid files as decimal "start:count" lines.
+# Shadow parses both numbers like strtoul(..., 0), so they can also be hexadecimal (0x...)
+# or octal (leading 0), and bash arithmetic reads them the same way. Lines without a valid
+# start and count are skipped, so a blank or malformed line is not taken as a range at 0.
+get_used_subid_ranges() {
+  local number_regex='^(0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)$'
+  local range_start range_count
+
+  awk -F: '{print $2 ":" $3}' "$@" 2>/dev/null | while IFS=: read -r range_start range_count; do
+    [[ $range_start =~ $number_regex && $range_count =~ $number_regex ]] || continue
+    echo "$((range_start)):$((range_count))"
+  done
+}
+
 set_user_subuids_subgids() {
 
   local min_range_size=65536
   local current_user="$1"
-  local free_range=$(get_free_range)
+  local free_range=$(get_free_range /etc/subuid /etc/subgid)
 
   if grep -q "^$current_user:" /etc/subuid; then
     local current_range=$(awk -F: -v user="$current_user" '$1 == user {print $3}' /etc/subuid)

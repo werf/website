@@ -180,6 +180,12 @@ tasks:
         docker run --rm -v "$(pwd):/work:ro" -w /tmp mcr.microsoft.com/playwright:v{{.playwrightVersion}}-noble \
           sh -c 'npm install --no-save --no-audit --no-fund --silent playwright@{{.playwrightVersion}} && NODE_PATH=/tmp/node_modules node /work/scripts/docs/check_changelog_tabs.js'
 
+  installer:check-subid-range:
+    desc: "Check the subuid/subgid range that install.sh assigns with --setup-buildah."
+    cmds:
+      - |
+        ./scripts/installer/check_subid_range.sh
+
   site:run-spell-check:
     desc: "Run spell check for all pages."
     deps:
