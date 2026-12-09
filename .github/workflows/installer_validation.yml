@@ -1,0 +1,32 @@
+name: Installer Validation
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/installer_validation.yml"
+      - "Taskfile.yaml"
+      - "install.sh"
+      - "scripts/installer/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  TASK_X_REMOTE_TASKFILES: "1"
+
+jobs:
+  check_subid_range:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Install Task
+        uses: go-task/setup-task@v2
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Check subuid/subgid range
+        run: task --yes installer:check-subid-range

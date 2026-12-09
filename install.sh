@@ -846,7 +846,7 @@ get_free_range() {
 
   local used_ranges
   if [[ -s $subuid_file || -s $subgid_file ]]; then
-    used_ranges=$(get_used_subid_ranges "$subuid_file" "$subgid_file" | sort -n)
+    used_ranges=$(get_used_subid_ranges "$subuid_file" "$subgid_file" | sort -n) || return 1
   else
     echo "$start:$range_size"
     return 0
@@ -875,15 +875,23 @@ get_free_range() {
 }
 
 # Prints the ranges from the given subuid/subgid files as decimal "start:count" lines.
-# Shadow parses both numbers like strtoul(..., 0), so they can also be hexadecimal (0x...)
-# or octal (leading 0), and bash arithmetic reads them the same way. Lines without a valid
-# start and count are skipped, so a blank or malformed line is not taken as a range at 0.
+# Shadow parses both numbers like strtoul(..., 0), so they can have leading whitespace and
+# a "+" sign, and can also be hexadecimal (0x...) or octal (leading 0), which bash arithmetic
+# reads the same way. Lines without a valid start and count are skipped, so a blank or
+# malformed line is not taken as a range at 0. A missing file has no ranges, but any other
+# read error makes the function fail.
 get_used_subid_ranges() {
-  local number_regex='^(0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)$'
-  local range_start range_count
+  local number_regex='^[[:space:]]*[+]?(0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)$'
+  local file range_start range_count
 
-  awk -F: '{print $2 ":" $3}' "$@" 2>/dev/null | while IFS=: read -r range_start range_count; do
-    [[ $range_start =~ $number_regex && $range_count =~ $number_regex ]] || continue
+  for file in "$@"; do
+    [[ -e $file ]] || continue
+    awk -F: '{print $2 ":" $3}' "$file" || return 1
+  done | while IFS=: read -r range_start range_count; do
+    [[ $range_start =~ $number_regex ]] || continue
+    range_start="${BASH_REMATCH[1]}"
+    [[ $range_count =~ $number_regex ]] || continue
+    range_count="${BASH_REMATCH[1]}"
     echo "$((range_start)):$((range_count))"
   done
 }
@@ -892,7 +900,8 @@ set_user_subuids_subgids() {
 
   local min_range_size=65536
   local current_user="$1"
-  local free_range=$(get_free_range /etc/subuid /etc/subgid)
+  local free_range
+  free_range=$(get_free_range /etc/subuid /etc/subgid) || abort "Can't read the subuid/subgid ranges in use from \"/etc/subuid\" and \"/etc/subgid\"."
 
   if grep -q "^$current_user:" /etc/subuid; then
     local current_range=$(awk -F: -v user="$current_user" '$1 == user {print $3}' /etc/subuid)
