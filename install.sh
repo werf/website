@@ -841,16 +841,12 @@ get_free_range() {
   local subuid_file="$1"
   local subgid_file="$2"
   local start=100000
-  local end=6000000
+  # Subordinate IDs are 32-bit and the kernel can't map ID 4294967295, so ranges end before it.
+  local end=4294967294
   local range_size=65536
 
   local used_ranges
-  if [[ -s $subuid_file || -s $subgid_file ]]; then
-    used_ranges=$(get_used_subid_ranges "$subuid_file" "$subgid_file" | sort -n) || return 1
-  else
-    echo "$start:$range_size"
-    return 0
-  fi
+  used_ranges=$(get_used_subid_ranges "$subuid_file" "$subgid_file" | sort -n) || return 1
 
   while read -r range; do
     [[ -z $range ]] && continue
@@ -861,8 +857,7 @@ get_free_range() {
     local range_end=$((range_start + range_size_in_use - 1))
 
     if ((start + range_size - 1 < range_start)); then
-      echo "$start:$range_size"
-      return 0
+      break
     fi
     # A range can lie inside a previous one, so never move the start backwards.
     if ((range_end + 1 > start)); then
@@ -870,38 +865,76 @@ get_free_range() {
     fi
   done <<< "$used_ranges"
 
+  ((start + range_size - 1 <= end)) || return 1
+
   echo "$start:$range_size"
   return 0
 }
 
 # Prints the ranges from the given subuid/subgid files as decimal "start:count" lines.
-# Shadow parses both numbers like strtoul(..., 0), so they can have leading whitespace and
-# a "+" sign, and can also be hexadecimal (0x...) or octal (leading 0), which bash arithmetic
-# reads the same way. Lines without a valid start and count are skipped, so a blank or
-# malformed line is not taken as a range at 0. A missing file has no ranges, but any other
+# Lines without a valid start and count are skipped, so a blank or malformed line is not
+# taken as a range at 0. A file that doesn't exist has no ranges, but any other lookup or
 # read error makes the function fail.
 get_used_subid_ranges() {
-  local number_regex='^[[:space:]]*[+]?(0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)$'
-  local file range_start range_count
+  local file dir range_start range_count
 
   for file in "$@"; do
-    [[ -e $file ]] || continue
+    # A failed lookup only means that the file doesn't exist if its directory can be searched.
+    dir="$(dirname -- "$file")"
+    if [[ ! -e $file && ! -L $file && -d $dir && -x $dir ]]; then
+      continue
+    fi
     awk -F: '{print $2 ":" $3}' "$file" || return 1
   done | while IFS=: read -r range_start range_count; do
-    [[ $range_start =~ $number_regex ]] || continue
-    range_start="${BASH_REMATCH[1]}"
-    [[ $range_count =~ $number_regex ]] || continue
-    range_count="${BASH_REMATCH[1]}"
-    echo "$((range_start)):$((range_count))"
+    range_start="$(get_subid_number "$range_start")" || continue
+    range_count="$(get_subid_number "$range_count")" || continue
+    echo "$range_start:$range_count"
   done
+}
+
+# Prints a start or count from a subuid/subgid file as a decimal number, or fails if Shadow
+# doesn't accept it. Shadow parses it like strtoul(..., 0) on 64-bit systems, so it can have
+# leading whitespace and a "+" sign, can also be hexadecimal (0x...) or octal (leading 0),
+# which bash arithmetic reads the same way, and must be below 2^64.
+get_subid_number() {
+  local number_regex='^[[:space:]]*[+]?(0[xX][0-9a-fA-F]+|0[0-7]*|[1-9][0-9]*)$'
+  local number digits limit
+
+  [[ $1 =~ $number_regex ]] || return 1
+  number="${BASH_REMATCH[1]}"
+
+  # The digits without the base prefix and leading zeros, and 2^64 written in the same base.
+  case $number in
+    0[xX]*) digits="${number:2}" limit=10000000000000000 ;;
+    0*) digits="${number:1}" limit=2000000000000000000000 ;;
+    *) digits="$number" limit=18446744073709551616 ;;
+  esac
+  digits="${digits#"${digits%%[!0]*}"}"
+
+  # Shadow rejects values from 2^64 up. These don't fit in bash arithmetic, but digit strings of
+  # the same length sort like the numbers they stand for, so compare them as strings.
+  ((${#digits} < ${#limit})) || [[ ${#digits} -eq ${#limit} && $digits < $limit ]] || return 1
+
+  # Subordinate IDs are 32-bit, so any start or count from 2^32 up reaches past the last ID and
+  # is printed as 2^32. A value with more than 11 digits is at least 2^33, and capping it before
+  # evaluating it keeps bash arithmetic, which is signed 64-bit, from wrapping it.
+  if ((${#digits} > 11)) || ((number > 4294967296)); then
+    echo 4294967296
+  else
+    echo "$((number))"
+  fi
 }
 
 set_user_subuids_subgids() {
 
   local min_range_size=65536
   local current_user="$1"
+
+  # Pick the range only if it is going to be written, and before writing to either file.
   local free_range
-  free_range=$(get_free_range /etc/subuid /etc/subgid) || abort "Can't read the subuid/subgid ranges in use from \"/etc/subuid\" and \"/etc/subgid\"."
+  if ! grep -qs "^$current_user:" /etc/subuid || ! grep -qs "^$current_user:" /etc/subgid; then
+    free_range=$(get_free_range /etc/subuid /etc/subgid) || abort "Can't find a free subuid/subgid range in \"/etc/subuid\" and \"/etc/subgid\"."
+  fi
 
   if grep -q "^$current_user:" /etc/subuid; then
     local current_range=$(awk -F: -v user="$current_user" '$1 == user {print $3}' /etc/subuid)
