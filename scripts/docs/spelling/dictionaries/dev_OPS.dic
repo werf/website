@@ -1,4 +1,4 @@
-523
+530
 1GB
 2GB
 5XX
@@ -108,6 +108,7 @@ GPG
 Grafana
 hardcoded
 healthcheck
+helmwave
 HighLoad
 HorizontalPodAutoscaler
 hostname
@@ -161,6 +162,8 @@ MySQL’s
 namespace
 namespaces
 Nelm
+nelm
+Nelmwave
 netavark
 nginx
 NGINX’s
@@ -258,6 +261,7 @@ toolchain
 Tproger
 trdl
 txt
+TypeScript
 Ubuntu
 UID
 uninstall
@@ -266,6 +270,7 @@ username
 uwsgi
 v1
 v2
+v3
 validator
 versioned
 versioning
@@ -405,6 +410,7 @@ YouTube
 ов
 ОК
 ООМ
+оркестратор
 п
 пайплайн
 пайплайна
@@ -418,6 +424,7 @@ YouTube
 патча
 патчем
 патчи
+патчинг
 патчить
 Перевыкат
 перезапускается
