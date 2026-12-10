@@ -17,6 +17,12 @@ articles:
   #  created: ISO format date, yyyy-mm-dd
   #  comment: COMMENT
 
+  - title: "werf v3 and Nelm v2: Resource Patching and Validation, TypeScript Charts and Three-Stage Deployment"
+    medium_url: "https://blog.werf.io/werf-v3-and-nelm-v2-402dc4fd960b"
+    img: "/assets/images/publications/en_031226.png"
+    created: 2026-12-03
+    comment: |
+      <p>In werf v3 and Nelm v2, we focused on making both tools simpler, faster, and more stable: an overhauled build process, resource patching, advanced validation, TypeScript charts, plan-based three-stage deployment, and more. We also touch on Nelm Operator v1, a GitOps operator for deploying Helm charts on its own or paired with Argo CD or Flux.</p>
   - title: "Werf: The Smarter Way to Build and Deploy Containerized Apps"
     youtube_url: "https://www.youtube.com/watch?v=yM5HFbfqEiA"
     img: "/assets/images/publications/en_071026.jpg"
