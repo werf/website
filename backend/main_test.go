@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 
 	log "github.com/sirupsen/logrus"
 )
@@ -171,35 +172,51 @@ func TestServeFilesHandler(t *testing.T) {
 
 func TestServeFilesHandlerAssetsCacheControl(t *testing.T) {
 	root := t.TempDir()
-	if err := os.MkdirAll(filepath.Join(root, "assets", "css"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	for _, f := range []string{"assets/css/site.css", "page.html"} {
+	for _, f := range []string{"assets/css/site.css", "assets/images/logo.svg", "page.html"} {
+		if err := os.MkdirAll(filepath.Dir(filepath.Join(root, f)), 0o755); err != nil {
+			t.Fatal(err)
+		}
 		if err := os.WriteFile(filepath.Join(root, f), []byte("x"), 0o644); err != nil {
 			t.Fatal(err)
 		}
+	}
+	modTime := time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC)
+	if err := os.Chtimes(filepath.Join(root, "assets/css/site.css"), modTime, modTime); err != nil {
+		t.Fatal(err)
 	}
 
 	h := serveFilesHandler(http.Dir(root))
 
 	cases := []struct {
-		path string
-		want string
+		name            string
+		path            string
+		ifModifiedSince string
+		wantCode        int
+		wantCache       string
 	}{
-		{path: "/assets/css/site.css?v=1", want: "no-cache"},
-		{path: "/page.html", want: ""},
+		{name: "versioned css", path: "/assets/css/site.css?v=1", wantCode: http.StatusOK, wantCache: "no-cache"},
+		{name: "unversioned image", path: "/assets/images/logo.svg", wantCode: http.StatusOK, wantCache: "no-cache"},
+		{name: "revalidation", path: "/assets/css/site.css?v=1", ifModifiedSince: modTime.Format(http.TimeFormat), wantCode: http.StatusNotModified, wantCache: "no-cache"},
+		{name: "missing asset", path: "/assets/css/missing.css", wantCode: http.StatusNotFound, wantCache: "no-cache"},
+		{name: "page", path: "/page.html", wantCode: http.StatusOK, wantCache: ""},
 	}
 
 	for _, tc := range cases {
-		t.Run(tc.path, func(t *testing.T) {
-			rec := httptest.NewRecorder()
-			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, tc.path, nil))
-
-			if rec.Code != http.StatusOK {
-				t.Fatalf("unexpected status for %s: got %d want %d", tc.path, rec.Code, http.StatusOK)
+		t.Run(tc.name, func(t *testing.T) {
+			req := httptest.NewRequest(http.MethodGet, tc.path, nil)
+			if tc.ifModifiedSince != "" {
+				req.Header.Set("If-Modified-Since", tc.ifModifiedSince)
 			}
-			if got := rec.Header().Get("Cache-Control"); got != tc.want {
-				t.Fatalf("unexpected Cache-Control for %s: got %q want %q", tc.path, got, tc.want)
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, req)
+
+			// Result() snapshots the headers at the time they were written.
+			res := rec.Result()
+			if res.StatusCode != tc.wantCode {
+				t.Fatalf("unexpected status for %s: got %d want %d", tc.path, res.StatusCode, tc.wantCode)
+			}
+			if got := res.Header.Get("Cache-Control"); got != tc.wantCache {
+				t.Fatalf("unexpected Cache-Control for %s: got %q want %q", tc.path, got, tc.wantCache)
 			}
 		})
 	}
