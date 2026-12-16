@@ -23,6 +23,8 @@ if (-not (Test-Path ~/werf-guide/guides)) {
 # Скопируем файлы приложения (пока без изменений) в ~/werf-guide/app.
 rm -Recurse -Force ~/werf-guide/app
 cp -Recurse -Force ~/werf-guide/guides/{{ include.examples_from }} ~/werf-guide/app
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+Remove-Item ~/werf-guide/app/osv-scanner.toml -Force -ErrorAction Ignore
 
 # Сделаем из директории ~/werf-guide/app git-репозиторий.
 cd ~/werf-guide/app
@@ -40,6 +42,8 @@ cd ~/werf-guide/app
 # в репозитории новыми, уже измененными файлами приложения, которые содержат описанные далее изменения.
 git rm -r .
 cp -Recurse -Force ~/werf-guide/guides/{{ include.examples_to }}/* .
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+Remove-Item ~/werf-guide/app/osv-scanner.toml -Force -ErrorAction Ignore
 git add .
 git commit -m WIP
 ```
@@ -67,6 +71,8 @@ test -e ~/werf-guide/guides || git clone https://github.com/werf/website ~/werf-
 # Скопируем файлы приложения (пока без изменений) в ~/werf-guide/app.
 rm -rf ~/werf-guide/app
 cp -rf ~/werf-guide/guides/{{ include.examples_from }} ~/werf-guide/app
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+rm -f ~/werf-guide/app/osv-scanner.toml
 
 # Сделаем из директории ~/werf-guide/app git-репозиторий.
 cd ~/werf-guide/app
@@ -84,6 +90,8 @@ cd ~/werf-guide/app
 # в репозитории новыми, уже измененными файлами приложения, которые содержат описанные далее изменения.
 git rm -r .
 cp -rf ~/werf-guide/guides/{{ include.examples_to }}/. .
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+rm -f ~/werf-guide/app/osv-scanner.toml
 git add .
 git commit -m WIP
 ```

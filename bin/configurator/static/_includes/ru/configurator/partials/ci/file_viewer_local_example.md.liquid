@@ -3,6 +3,8 @@
 ```bash
 git clone https://github.com/werf/website
 cp -rf {{include.path}} example
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+find example -name osv-scanner.toml -delete
 cd example
 git init
 git add .

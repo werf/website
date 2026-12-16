@@ -21,8 +21,12 @@
 git clone https://github.com/werf/website
 {% if include.powershell == true %}
 cp -Recurse -Force website/examples/configurator/local-dev example
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+Get-ChildItem example -Recurse -Force -Filter osv-scanner.toml | Remove-Item -Force
 {% else %}
 cp -rf website/examples/configurator/local-dev example
+# Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
+find example -name osv-scanner.toml -delete
 {% endif %}
 cd example
 git init

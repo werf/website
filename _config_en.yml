@@ -37,6 +37,8 @@ exclude:
   - Makefile
   - Taskfile.yaml
   - werf*.yaml
+  # OSV-Scanner configs only exclude the examples from this repository's scans; keep them from readers.
+  - "**/osv-scanner.toml"
 
 include:
   # The only way I found to disable filtering of all hidden files.

@@ -93,6 +93,12 @@ func serveFilesHandler(fs http.FileSystem) http.Handler {
 		}
 
 		upath = path.Clean(upath)
+		if strings.HasPrefix(upath, "/assets/") {
+			// The ?v= in asset URLs is the build time, not a content hash, and SCSS
+			// images have none: during a rollout an old replica can answer a new URL
+			// with an old file. Make browsers revalidate instead of reusing it.
+			w.Header().Set("Cache-Control", "no-cache")
+		}
 		fileInfo, err := os.Stat(fmt.Sprintf("%v%s", fs, upath))
 		if err != nil {
 			// A path below a regular file (ENOTDIR, e.g. /index.html/foo) or with an
