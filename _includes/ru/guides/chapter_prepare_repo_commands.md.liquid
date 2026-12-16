@@ -43,7 +43,7 @@ cd ~/werf-guide/app
 git rm -r .
 cp -Recurse -Force ~/werf-guide/guides/{{ include.examples_to }}/* .
 # Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
-Get-ChildItem . -Recurse -Force -Filter osv-scanner.toml | Remove-Item -Force
+Get-ChildItem ~/werf-guide/app -Recurse -Force -Filter osv-scanner.toml | Remove-Item -Force
 git add .
 git commit -m WIP
 ```
@@ -91,7 +91,7 @@ cd ~/werf-guide/app
 git rm -r .
 cp -rf ~/werf-guide/guides/{{ include.examples_to }}/. .
 # Удалим osv-scanner.toml: он нужен только для исключения примера из проверок репозитория werf/website.
-find . -name osv-scanner.toml -delete
+find ~/werf-guide/app -name osv-scanner.toml -delete
 git add .
 git commit -m WIP
 ```
