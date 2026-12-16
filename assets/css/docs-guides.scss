@@ -1,3 +1,6 @@
+---
+sitemap_include: false
+---
 .breadcrumbs li:not(:last-child)::after {
     content: '/';
     margin: 0 15px;
@@ -168,15 +171,15 @@ li.sidebar__disabled-item, li.sidebar__submenu-disabled-item {
 }
 
 .sidebar__btn-icon_github {
-    background-image: asset_url("icons/github.svg");
+    background-image: url("/assets/images/icons/github.svg");
 }
 
 .sidebar__btn-icon_telegram {
-    background-image: asset_url("icons/telegram.svg");
+    background-image: url("/assets/images/icons/telegram.svg");
 }
 
 .sidebar__btn-icon_environment {
-    background-image: asset_url("icons/maintanance-mini.svg");
+    background-image: url("/assets/images/icons/maintanance-mini.svg");
 }
 
 .docs .filesused {

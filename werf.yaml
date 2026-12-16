@@ -5,13 +5,11 @@ project: werf-site
 ---
 
 image: jekyll_base
-from: jekyll/builder:4.2.0
+from: ruby:3.4.13
 fromCacheVersion: {{ $.CacheVersion }}
 git:
   - add: /
     to: /app
-    owner: jekyll
-    group: jekyll
     includePaths:
       - Gemfile
       - Gemfile.lock
@@ -103,8 +101,6 @@ import:
 git:
   - add: /
     to: /app
-    owner: jekyll
-    group: jekyll
     includePaths:
       - _data
       - _includes

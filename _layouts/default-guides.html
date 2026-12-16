@@ -3,11 +3,11 @@
 <head>
 {% include common/head.html.liquid %}
 
-{% asset clipboard.min.js %}
-{% asset customscripts-guides.js %}
-{% asset environment.js %}
-{% asset docs-guides.css %}
-{% asset customstyles-guides.css %}
+<script type="text/javascript" src="/assets/js/clipboard.min.js?v={{ site.time | date: '%s' }}"></script>
+<script type="text/javascript" src="/assets/js/customscripts-guides.js?v={{ site.time | date: '%s' }}"></script>
+<script type="text/javascript" src="/assets/js/environment.js?v={{ site.time | date: '%s' }}"></script>
+<link rel="stylesheet" type="text/css" href="/assets/css/docs-guides.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" type="text/css" href="/assets/css/customstyles-guides.css?v={{ site.time | date: '%s' }}">
 </head>
 <body>
   <div class="page">

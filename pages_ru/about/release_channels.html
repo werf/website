@@ -5,7 +5,7 @@ layout: default
 sidebar: none
 description: Все изменения в werf проходят через цепочку каналов обновлений
 ---
-{%- asset release-channels.css %}
+<link rel="stylesheet" type="text/css" href="/assets/css/release-channels.css?v={{ site.time | date: '%s' }}">
 
 <div class="page__container page_installation">
   <div class="installation-channels">

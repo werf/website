@@ -14,7 +14,7 @@ sidebar: none
         <div class="intro-banner__wrap">
             <div class="intro-banner__title">Недостающая часть вашей CI/CD-системы</div>
             <div class="building-utility__pic">
-                <img src="{% asset landing/building-utility-scheme.svg @path %}" alt="">
+                <img src="/assets/images/landing/building-utility-scheme.svg?v={{ site.time | date: '%s' }}" alt="">
             </div>
             <div class="intro-banner__links">
                 <div class="intro-banner__links-github">
@@ -42,28 +42,28 @@ sidebar: none
             <ul class="features-card__list">
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/finger.svg @path %}" alt="">
+                        <img src="/assets/images/icons/finger.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Простота <br>использования</div>
                     <div class="card__item-text">Предоставьте Dockerfile и<br>Helm-чарт — остальное werf возьмет на себя</div>
                 </li>
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/box-icon.svg @path %}" alt="">
+                        <img src="/assets/images/icons/box-icon.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Один <br>инструмент</div>
                     <div class="card__item-text">Используйте одно решение для сборки образов, запуска тестов, дистрибуции релизных артефактов и развёртывания приложения в Kubernetes</div>
                 </li>
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/weightlifter-icon.svg @path %}" alt="">
+                        <img src="/assets/images/icons/weightlifter-icon.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Продвинутые <br>возможности</div>
                     <div class="card__item-text">Получайте выгоду от автоматического кэширования, тегирования на основе содержимого, отслеживания ресурсов в Helm и другого</div>
                 </li>
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/triangel.svg @path %}" alt="">
+                        <img src="/assets/images/icons/triangel.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Интеграция <br>стандартных технологий</div>
                     <div class="card__item-text">Положитесь на привычные Git, Buildah, Helm, Kubernetes и любимую CI-систему</div>

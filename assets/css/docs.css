@@ -55,7 +55,7 @@
     display: inline-block;
     width: 10px;
     height: 10px;
-    background: url(../assets/images/icons/dropdown.svg);
+    background: url(/assets/images/icons/dropdown.svg);
     background-repeat: no-repeat;
     background-size: contain;
     margin-left: 5px;
@@ -81,7 +81,7 @@
     display: inline-block;
     width: 10px;
     height: 10px;
-    background: url(../assets/images/icons/dropdown.svg);
+    background: url(/assets/images/icons/dropdown.svg);
     background-repeat: no-repeat;
     background-size: contain;
     margin-left: 5px;
@@ -235,7 +235,7 @@ li.sidebar__submenu-item.wip a::before {
     display: block;
     width: 7px;
     height: 7px;
-    background: url('../assets/images/icons/dropdown.svg');
+    background: url('/assets/images/icons/dropdown.svg');
     background-repeat: no-repeat;
     background-size: contain;
     margin-left: 5px;
@@ -647,7 +647,7 @@ figure.highlight {
     display: inline-block;
     width: 10px;
     height: 10px;
-    background: url('../assets/images/icons/dropdown.svg');
+    background: url('/assets/images/icons/dropdown.svg');
     background-repeat: no-repeat;
     background-size: contain;
     transform: rotate(-90deg);

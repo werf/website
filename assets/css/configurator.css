@@ -98,7 +98,7 @@
     display: inline-block;
     width: 12px;
     height: 12px;
-    background-image: url('images/icons/question_mark.svg');
+    background-image: url('/assets/images/icons/question_mark.svg');
     background-position: center center;
     background-repeat: no-repeat;
     background-size: 100%;
@@ -138,10 +138,10 @@ https://github.com/codesandbox/codesandbox-client/blob/389073613e06eee944231f4ae
     padding: 32px 64px 32px 40px;
     border-radius: 16px;
     background: #F6F8FE;
+}
 
-    #toc {
-        margin-bottom: 0;
-    }
+.configurator-toc #toc {
+    margin-bottom: 0;
 }
 
 .configurator-toc #toc > ul > li::before {
@@ -236,12 +236,12 @@ https://github.com/codesandbox/codesandbox-client/blob/389073613e06eee944231f4ae
 }
 
 .folder-icon {
-    background-image: url("images/folder-icon.svg");
+    background-image: url("/assets/images/folder-icon.svg");
     margin-left: 4px;
 }
 
 .file-icon {
-    background-image: url("images/file-icon.svg");
+    background-image: url("/assets/images/file-icon.svg");
 }
 
 .folder-name,
@@ -267,7 +267,7 @@ https://github.com/codesandbox/codesandbox-client/blob/389073613e06eee944231f4ae
     width: 7px;
     height: 7px;
     display: inline-block;
-    background: url(../assets/images/icons/dropdown.svg) no-repeat;
+    background: url(/assets/images/icons/dropdown.svg) no-repeat;
     background-size: contain;
     margin-left: -5px;
     transition: transform .3s ease;

@@ -9,7 +9,7 @@
       </div>
     </div>
     <!-- spell-check-ignore -->
-    {% asset 'landing/{{ framework.name }}.svg' width="129" height="79" class="guides__tile-logo guides__tile-logo--{{ framework.name }}" %}
+    <img width="129" height="79" class="guides__tile-logo guides__tile-logo--{{ framework.name }}" src="/assets/images/landing/{{ framework.name }}.svg?v={{ site.time | date: '%s' }}" />
     <!-- end-spell-check-ignore -->
     <div class="guides__title-progress">
       {% for folder_page_count in folder_pages %}

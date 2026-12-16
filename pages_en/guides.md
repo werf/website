@@ -5,8 +5,8 @@ layout: plain
 breadcrumbs: none
 ---
 
-{% asset overview.css %}
-{% asset guides.css %}
+<link rel="stylesheet" type="text/css" href="/assets/css/overview.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" type="text/css" href="/assets/css/guides.css?v={{ site.time | date: '%s' }}">
 
 <h1 class="docs__title">Kubernetes guide</h1>
 <p>Our guide is aimed at developers seeking to learn how to work with Kubernetes and deliver their apps to K8s. DevOps engineers who want to solve their CI/CD-related tasks more efficiently and become confident werf users will also benefit.</p>

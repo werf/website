@@ -8,7 +8,7 @@ services:
     command: bash -c "
       find /app/ -mindepth 1 -maxdepth 1 -not -name .git -exec chmod -R o+w {} \\; &&
       chmod -R o+w /tmp/_site/ &&
-      jekyll serve -t --disable-disk-cache --config _config.yml,_config_dev.yml,_config_en.yml --destination /tmp/_site -P 80 --profile --watch --trace"
+      bundle exec jekyll serve -t --disable-disk-cache --config _config.yml,_config_dev.yml,_config_en.yml --destination /tmp/_site -P 80 --profile --watch --trace"
     volumes:
       - "./:/app/:cached"
       - "./_site_en_includes:/tmp/_site/includes"
@@ -25,7 +25,7 @@ services:
     command: bash -c "
       find /app/ -mindepth 1 -maxdepth 1 -not -name .git -exec chmod -R o+w {} \\; &&
       chmod -R o+w /tmp/_site/ &&
-      jekyll serve -t --disable-disk-cache --config _config.yml,_config_dev.yml,_config_ru.yml --destination /tmp/_site -P 80 --profile --watch --trace"
+      bundle exec jekyll serve -t --disable-disk-cache --config _config.yml,_config_dev.yml,_config_ru.yml --destination /tmp/_site -P 80 --profile --watch --trace"
     volumes:
       - "./:/app/:cached"
       - "./_site_ru_includes:/tmp/_site/includes"
