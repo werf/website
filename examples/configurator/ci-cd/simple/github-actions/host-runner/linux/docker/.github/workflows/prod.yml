@@ -22,7 +22,9 @@ jobs:
       # - name: Set up Docker Buildx
       #   uses: docker/setup-buildx-action@v3
 
-      - uses: werf/actions/install@v2
+      - uses: werf/trdl/actions/setup-app@v0.14.2
+        with:
+          preset: werf
 
       - run: |
           source "$(werf ci-env github --as-file)"
