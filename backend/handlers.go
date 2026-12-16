@@ -113,6 +113,12 @@ func serveFilesHandler(fs http.FileSystem) http.Handler {
 				return
 			}
 		}
+		if strings.HasPrefix(upath, "/assets/") {
+			// The ?v= in asset URLs is the build time, not a content hash, and SCSS
+			// images have none: during a rollout an old replica can answer a new URL
+			// with an old file. Make browsers revalidate instead of reusing it.
+			w.Header().Set("Cache-Control", "no-cache")
+		}
 		fsh.ServeHTTP(w, r)
 	})
 }

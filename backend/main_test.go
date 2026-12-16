@@ -169,6 +169,42 @@ func TestServeFilesHandler(t *testing.T) {
 	}
 }
 
+func TestServeFilesHandlerAssetsCacheControl(t *testing.T) {
+	root := t.TempDir()
+	if err := os.MkdirAll(filepath.Join(root, "assets", "css"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{"assets/css/site.css", "page.html"} {
+		if err := os.WriteFile(filepath.Join(root, f), []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	h := serveFilesHandler(http.Dir(root))
+
+	cases := []struct {
+		path string
+		want string
+	}{
+		{path: "/assets/css/site.css?v=1", want: "no-cache"},
+		{path: "/page.html", want: ""},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.path, func(t *testing.T) {
+			rec := httptest.NewRecorder()
+			h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, tc.path, nil))
+
+			if rec.Code != http.StatusOK {
+				t.Fatalf("unexpected status for %s: got %d want %d", tc.path, rec.Code, http.StatusOK)
+			}
+			if got := rec.Header().Get("Cache-Control"); got != tc.want {
+				t.Fatalf("unexpected Cache-Control for %s: got %q want %q", tc.path, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestLoggingMiddlewareLogsResponseStatus(t *testing.T) {
 	var logs bytes.Buffer
 	prevOut := log.StandardLogger().Out
