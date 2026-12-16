@@ -146,7 +146,7 @@ shell:
 {{ end -}}
 
 image: backend-artifact
-from: golang:1.22
+from: golang:1.25
 fromCacheVersion: {{ $.CacheVersion }}
 shell:
   install:
