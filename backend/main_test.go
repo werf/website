@@ -199,6 +199,8 @@ func TestServeFilesHandlerAssetsCacheControl(t *testing.T) {
 		{name: "revalidation", path: "/assets/css/site.css?v=1", ifModifiedSince: modTime.Format(http.TimeFormat), wantCode: http.StatusNotModified, wantCache: "no-cache"},
 		{name: "missing asset", path: "/assets/css/missing.css", wantCode: http.StatusNotFound, wantCache: "no-cache"},
 		{name: "page", path: "/page.html", wantCode: http.StatusOK, wantCache: ""},
+		{name: "page via assets dot-dot", path: "/assets/../page.html", wantCode: http.StatusOK, wantCache: ""},
+		{name: "assets prefix without slash", path: "/assetsx/site.css", wantCode: http.StatusNotFound, wantCache: ""},
 	}
 
 	for _, tc := range cases {
