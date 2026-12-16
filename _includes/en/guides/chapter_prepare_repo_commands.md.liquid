@@ -24,7 +24,7 @@ if (-not (Test-Path ~/werf-guide/guides)) {
 rm -Recurse -Force ~/werf-guide/app
 cp -Recurse -Force ~/werf-guide/guides/{{ include.examples_from }} ~/werf-guide/app
 # Remove osv-scanner.toml: it only excludes the example from the werf/website repository scans.
-Get-ChildItem ~/werf-guide/app -Recurse -Force -Filter osv-scanner.toml | Remove-Item -Force
+Remove-Item ~/werf-guide/app/osv-scanner.toml -Force -ErrorAction Ignore
 
 # Make the ~/werf-guide/app directory a git repository.
 cd ~/werf-guide/app
@@ -43,7 +43,7 @@ cd ~/werf-guide/app
 git rm -r .
 cp -Recurse -Force ~/werf-guide/guides/{{ include.examples_to }}/* .
 # Remove osv-scanner.toml: it only excludes the example from the werf/website repository scans.
-Get-ChildItem ~/werf-guide/app -Recurse -Force -Filter osv-scanner.toml | Remove-Item -Force
+Remove-Item ~/werf-guide/app/osv-scanner.toml -Force -ErrorAction Ignore
 git add .
 git commit -m WIP
 ```
@@ -72,7 +72,7 @@ test -e ~/werf-guide/guides || git clone https://github.com/werf/website ~/werf-
 rm -rf ~/werf-guide/app
 cp -rf ~/werf-guide/guides/{{ include.examples_from }} ~/werf-guide/app
 # Remove osv-scanner.toml: it only excludes the example from the werf/website repository scans.
-find ~/werf-guide/app -name osv-scanner.toml -delete
+rm -f ~/werf-guide/app/osv-scanner.toml
 
 # Make the ~/werf-guide/app directory a git repository.
 cd ~/werf-guide/app
@@ -91,7 +91,7 @@ cd ~/werf-guide/app
 git rm -r .
 cp -rf ~/werf-guide/guides/{{ include.examples_to }}/. .
 # Remove osv-scanner.toml: it only excludes the example from the werf/website repository scans.
-find ~/werf-guide/app -name osv-scanner.toml -delete
+rm -f ~/werf-guide/app/osv-scanner.toml
 git add .
 git commit -m WIP
 ```
