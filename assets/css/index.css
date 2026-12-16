@@ -639,7 +639,7 @@ body,
   top: -60px;
   left: 0px;
   background-repeat: no-repeat;
-  background-image: url('../assets/images/backgrounds/stats.svg');
+  background-image: url('/assets/images/backgrounds/stats.svg');
   background-position: center;
   z-index: 1;
 } */

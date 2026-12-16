@@ -5,8 +5,8 @@ layout: plain
 breadcrumbs: none
 ---
 
-{% asset overview.css %}
-{% asset guides.css %}
+<link rel="stylesheet" type="text/css" href="/assets/css/overview.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" type="text/css" href="/assets/css/guides.css?v={{ site.time | date: '%s' }}">
 
 <h1 class="docs__title">Самоучитель по Kubernetes</h1>
 <p>Самоучитель ориентирован на разработчиков, которые хотят научиться работать с Kubernetes и доставлять в него код своих приложений. Также эти материалы будут полезны DevOps-инженерам, которые хотят эффективнее решать задачи по CI/CD в K8s и познакомиться с werf на практике.</p>

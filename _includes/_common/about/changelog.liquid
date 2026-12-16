@@ -1,6 +1,6 @@
-{%- asset changelog.css %}
-{%- asset releases.css %}
-{%- asset changelog.js %}
+<link rel="stylesheet" type="text/css" href="/assets/css/changelog.css?v={{ site.time | date: '%s' }}">
+<link rel="stylesheet" type="text/css" href="/assets/css/releases.css?v={{ site.time | date: '%s' }}">
+<script type="text/javascript" src="/assets/js/changelog.js?v={{ site.time | date: '%s' }}"></script>
 
 {%- assign releases = site.data.common.releases.releases %}
 {%- assign groups = site.data.common.releases_history.history | map: "group" | uniq | sort | reverse %}

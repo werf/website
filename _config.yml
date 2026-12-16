@@ -22,7 +22,6 @@ social_links:
 highlighter: rouge
 
 plugins:
-  - jekyll-assets
   - jekyll_remote_plantuml_plugin
   - jekyll_include_plugin
   - jekyll-include-cache
@@ -31,6 +30,10 @@ plantuml:
   format: svg
   save_images_locally: true
   cache_dir: assets/images/plantuml_cache
+
+sass:
+  style: compressed
+  sourcemap: never
 
 markdown: kramdown
 kramdown:

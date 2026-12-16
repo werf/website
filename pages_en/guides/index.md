@@ -9,10 +9,10 @@ permalink: guides/index.html
         <!-- spell-check-ignore -->
         <div class="landing__container">
             <a href="/" class="landing__header-title" data-proofer-ignore>
-                {% asset werf-logo.svg alt="werf" width="167" height="70" %}
+                <img alt="werf" width="167" height="70" src="/assets/images/werf-logo.svg?v={{ site.time | date: '%s' }}" />
             </a>
             <a href="{{ site.site_urls['en'] }}" class="landing__button" data-proofer-ignore>
-                {% asset arrow.svg %}
+                <img src="/assets/images/arrow.svg?v={{ site.time | date: '%s' }}" />
                 <span>werf.io</span>
             </a>
         </div>
@@ -85,10 +85,10 @@ permalink: guides/index.html
     <!-- spell-check-ignore -->
     <div class="landing__side">
         <div class="landing__captain" data-sm-captain="">
-            {% asset landing/parrot.png class="landing__captain-img landing__captain-img_intro" %}
-            {% asset landing/parrot2.png class="landing__captain-img landing__captain-img_plan" %}
-            {% asset landing/parrot3.png class="landing__captain-img landing__captain-img_todo" %}
-            {% asset landing/parrot4.png class="landing__captain-img landing__captain-img_select" %}
+            <img class="landing__captain-img landing__captain-img_intro" src="/assets/images/landing/parrot.png?v={{ site.time | date: '%s' }}" />
+            <img class="landing__captain-img landing__captain-img_plan" src="/assets/images/landing/parrot2.png?v={{ site.time | date: '%s' }}" />
+            <img class="landing__captain-img landing__captain-img_todo" src="/assets/images/landing/parrot3.png?v={{ site.time | date: '%s' }}" />
+            <img class="landing__captain-img landing__captain-img_select" src="/assets/images/landing/parrot4.png?v={{ site.time | date: '%s' }}" />
         </div>
     </div>
     <!-- end-spell-check-ignore -->

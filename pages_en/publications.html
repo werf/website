@@ -6,6 +6,6 @@ description: News and articles related to werf
 sidebar: none
 ---
 
-{% asset publications.css %}
+<link rel="stylesheet" type="text/css" href="/assets/css/publications.css?v={{ site.time | date: '%s' }}">
 
 {% include common/publications.html language="en" %}

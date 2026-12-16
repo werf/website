@@ -39,11 +39,11 @@
 
   <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i,800,800i&display=swap&subset=cyrillic,cyrillic-ext" rel="stylesheet">
 
-  {% asset normalize.css %}
-  {% asset syntax.css %}
+  <link rel="stylesheet" type="text/css" href="/assets/css/normalize.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" type="text/css" href="/assets/css/syntax.css?v={{ site.time | date: '%s' }}">
 
-  {% asset landing.css %}
-  {% asset customstyles-guides.css %}
+  <link rel="stylesheet" type="text/css" href="/assets/css/landing.css?v={{ site.time | date: '%s' }}">
+  <link rel="stylesheet" type="text/css" href="/assets/css/customstyles-guides.css?v={{ site.time | date: '%s' }}">
 
 </head>
 <body data-sm-container>
@@ -57,8 +57,8 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/underscore.js/1.10.2/underscore-min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/scrollmonitor/1.2.4/scrollMonitor.js"></script>
 
-{% asset landing.js %}
-{% asset report-typo.js %}
+<script type="text/javascript" src="/assets/js/landing.js?v={{ site.time | date: '%s' }}"></script>
+<script type="text/javascript" src="/assets/js/report-typo.js?v={{ site.time | date: '%s' }}"></script>
 
 <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
 <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->

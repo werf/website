@@ -51,7 +51,7 @@
 
 .installation-channels__channel .installation-channels__channel-title::after {
   width: 10px;
-  background-image: url('../assets/images/installation/arrow-tip.svg');
+  background-image: url('/assets/images/installation/arrow-tip.svg');
 }
 
 .installation-channels__channel .installation-channels__channel-title::before {
@@ -109,7 +109,7 @@
   top: -82px;
   background-position: center center;
   background-repeat: no-repeat;
-  background-image: url('../assets/images/installation/bg-versions.svg');
+  background-image: url('/assets/images/installation/bg-versions.svg');
   width: 544px;
   height: 459px;
 }

@@ -1,3 +1,6 @@
+---
+sitemap_include: false
+---
 html {
     min-width: 640px;
 }
@@ -274,7 +277,7 @@ body {
     display: inline-block;
     width: 18px;
     height: 18px;
-    background-image: asset_url("icons/heart.png");
+    background-image: url("/assets/images/icons/heart.png");
     background-position: center center;
     background-repeat: no-repeat;
     background-size: contain;

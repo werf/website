@@ -14,7 +14,7 @@ sidebar: none
         <div class="intro-banner__wrap">
             <div class="intro-banner__title">Missing part of your CI/CD system</div>
             <div class="building-utility__pic">
-                <img src="{% asset landing/building-utility-scheme.svg @path %}" alt="">
+                <img src="/assets/images/landing/building-utility-scheme.svg?v={{ site.time | date: '%s' }}" alt="">
             </div>
             <div class="intro-banner__links">
                 <div class="intro-banner__links-github">
@@ -42,28 +42,28 @@ sidebar: none
             <ul class="features-card__list">
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/finger.svg @path %}" alt="">
+                        <img src="/assets/images/icons/finger.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Ease of use</div>
                     <div class="card__item-text">Create your Dockerfile and Helm chart, and let werf handle all the rest</div>
                 </li>
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/box-icon.svg @path %}" alt="">
+                        <img src="/assets/images/icons/box-icon.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">A single, all-in-one tool</div>
                     <div class="card__item-text">Build images, run tests, distribute release artifacts, and deploy the application to Kubernetes using a unified, all-in-one tool</div>
                 </li>
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/weightlifter-icon.svg @path %}" alt="">
+                        <img src="/assets/images/icons/weightlifter-icon.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Advanced features</div>
                     <div class="card__item-text">Take advantage of automatic caching, content-based tagging, resource tracking in Helm, and more</div>
                 </li>
                 <li class="features-card__item">
                     <div class="card__item-icon">
-                        <img src="{% asset icons/triangel.svg @path %}" alt="">
+                        <img src="/assets/images/icons/triangel.svg?v={{ site.time | date: '%s' }}" alt="">
                     </div>
                     <div class="card__item-title">Gluing technologies</div>
                     <div class="card__item-text">Rely on Git, <span class="tooltip-text" title="Dockerfile builder from Red Hat">Buildah</span>, Helm, Kubernetes, and your<br>CI system of choice</div>
