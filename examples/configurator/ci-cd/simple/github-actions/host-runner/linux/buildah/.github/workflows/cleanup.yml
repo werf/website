@@ -14,6 +14,7 @@ jobs:
       - uses: werf/trdl/actions/setup-app@v0.14.2
         with:
           preset: werf
+          force: false
 
       - run: |
           source "$(werf ci-env github --as-file)"
