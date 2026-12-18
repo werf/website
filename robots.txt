@@ -7,6 +7,8 @@ sitemap_include: false
 User-agent: *
 Disallow: *.js
 Disallow: *?*
+Allow: /assets/*.css?v=
+Allow: /assets/images/*?v=
 Allow: /
 Allow: /docs/v3
 Disallow: /docs/v3-
